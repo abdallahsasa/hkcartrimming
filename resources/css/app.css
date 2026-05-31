@@ -4,6 +4,75 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    
+    --color-gold-500: #D4AF37; /* Metallic Gold */
+    --color-gold-600: #C5A880; /* Soft luxury gold */
+    --color-gold-700: #AA8B56; /* Dark brass gold */
+    
+    --color-luxury-bg: #0B0C10; /* Pitch black */
+    --color-luxury-card: #14171E; /* Very dark blue-gray card */
+    --color-luxury-border: #232A35; /* Dark border lines */
+    --color-luxury-muted: #8E9BAE; /* Soft gray for copy */
+}
+
+/* Global Adjustments */
+body {
+    background-color: var(--color-luxury-bg);
+    color: #F5F5F5;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-luxury-bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-luxury-border);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold-500);
+}
+
+/* Custom Gradients and Glow Effects */
+.gold-gradient {
+    background: linear-gradient(135deg, #D4AF37 0%, #C5A880 50%, #AA8B56 100%);
+}
+
+.gold-text-gradient {
+    background: linear-gradient(135deg, #FFF 0%, #D4AF37 50%, #C5A880 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gold-glow {
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.gold-border-glow {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+}
+
+.gold-border-glow:hover {
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+    border-color: #D4AF37;
+}
+
+/* Leather Texture Overlay */
+.leather-overlay {
+    background-image: radial-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 0),
+                      radial-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 0);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
 }
