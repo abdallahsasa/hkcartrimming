@@ -50,7 +50,7 @@
         "image": "{{ asset('images/logo.png') }}",
         "@@id": "{{ url('/') }}",
         "url": "{{ url('/') }}",
-        "telephone": "{{ \App\Models\Setting::get('phone', '0422 279 416') }}",
+        "telephone": "{{ \App\Models\Setting::get('phone', '0426 141 315') }}",
         "priceRange": "$$",
         "address": {
             "@@type": "PostalAddress",
@@ -134,9 +134,9 @@
 
                 <!-- Desktop CTA -->
                 <div class="hidden md:block">
-                    <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0422 279 416')) }}" 
+                    <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" 
                        class="gold-gradient text-luxury-bg font-bold py-2.5 px-6 rounded border border-gold-500 shadow hover:opacity-90 hover:scale-105 transform transition duration-300">
-                        <i class="fa-solid fa-phone mr-2"></i>{{ \App\Models\Setting::get('phone', '0422 279 416') }}
+                        <i class="fa-solid fa-phone mr-2"></i>{{ \App\Models\Setting::get('phone', '0426 141 315') }}
                     </a>
                 </div>
 
@@ -175,7 +175,7 @@
                 </div>
 
                 <div class="mt-4 px-4">
-                    <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0422 279 416')) }}" 
+                    <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" 
                        class="block w-full gold-gradient text-luxury-bg font-bold py-3 rounded border border-gold-500 shadow">
                         <i class="fa-solid fa-phone mr-2"></i>{{ __('Call Now') }}
                     </a>
@@ -211,7 +211,7 @@
                         <a href="{{ \App\Models\Setting::get('instagram_url', 'https://instagram.com/hkcartrimming') }}" target="_blank" class="text-gray-400 hover:text-gold-500 text-xl transition-colors">
                             <i class="fa-brands fa-instagram"></i>
                         </a>
-                        <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0422279416')) }}" target="_blank" class="text-gray-400 hover:text-gold-500 text-xl transition-colors">
+                        <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0426141315')) }}" target="_blank" class="text-gray-400 hover:text-gold-500 text-xl transition-colors">
                             <i class="fa-brands fa-whatsapp"></i>
                         </a>
                     </div>
@@ -236,8 +236,8 @@
                     <ul class="space-y-3 text-sm">
                         <li class="flex items-start space-x-3">
                             <i class="fa-solid fa-phone text-gold-500 mt-1"></i>
-                            <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0422 279 416')) }}" class="hover:text-gold-500 transition-colors">
-                                {{ \App\Models\Setting::get('phone', '0422 279 416') }}
+                            <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" class="hover:text-gold-500 transition-colors">
+                                {{ \App\Models\Setting::get('phone', '0426 141 315') }}
                             </a>
                         </li>
                         <li class="flex items-start space-x-3">
@@ -293,14 +293,14 @@
     <!-- STICKY MOBILE CALL / WHATSAPP / INSTAGRAM BAR -->
     <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-luxury-bg border-t border-luxury-border flex h-16 divide-x divide-luxury-border">
         <!-- Call Button -->
-        <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0422 279 416')) }}" 
+        <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" 
            class="flex-1 flex flex-col items-center justify-center text-gray-300 active:text-gold-500 bg-luxury-card transition">
             <i class="fa-solid fa-phone text-lg mb-1"></i>
             <span class="text-[10px] uppercase font-bold tracking-wider">{{ __('Call') }}</span>
         </a>
         
         <!-- WhatsApp Button -->
-        <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0422279416')) }}" 
+        <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0426141315')) }}" 
            target="_blank"
            class="flex-1 flex flex-col items-center justify-center text-[#25D366] active:text-[#128C7E] bg-luxury-card transition">
             <i class="fa-brands fa-whatsapp text-xl mb-0.5"></i>

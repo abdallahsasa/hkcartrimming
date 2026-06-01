@@ -72,9 +72,9 @@
             We handle a wide range of custom auto upholstery projects. Contact us directly to discuss your specific needs and receive a free quote.
         </p>
         <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2">
-            <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0422 279 416')) }}" 
+            <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" 
                class="w-full sm:w-auto gold-gradient text-luxury-bg font-bold py-3.5 px-8 rounded border border-gold-500 shadow-lg text-center hover:opacity-90 transform transition hover:scale-105 duration-300">
-                <i class="fa-solid fa-phone mr-2"></i>Call {{ \App\Models\Setting::get('phone', '0422 279 416') }}
+                <i class="fa-solid fa-phone mr-2"></i>Call {{ \App\Models\Setting::get('phone', '0426 141 315') }}
             </a>
             <a href="{{ route('contact') }}" 
                class="w-full sm:w-auto bg-transparent text-white border border-gray-600 hover:border-gold-500 hover:text-gold-500 font-bold py-3.5 px-8 rounded text-center transition duration-300">

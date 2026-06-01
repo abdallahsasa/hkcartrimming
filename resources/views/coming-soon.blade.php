@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coming Soon | HK Car Trimming | Premium Car Upholstery Victoria</title>
-    <meta name="description" content="Premium Car Upholstery & Custom Trimming in Victoria, Australia. We Trim It. You Love It. Our website is coming soon. Call us now on 0422 279 416.">
+    <meta name="description" content="Premium Car Upholstery & Custom Trimming in Victoria, Australia. We Trim It. You Love It. Our website is coming soon. Call us now on 0426 141 315.">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,14 +53,14 @@
                 <span class="text-xs uppercase tracking-widest text-luxury-muted font-bold block">Need a Quote? Contact Us Directly</span>
                 <div class="space-y-4">
                     <!-- Call -->
-                    <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0422 279 416')) }}" 
+                    <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" 
                        class="flex items-center justify-center space-x-3 w-full gold-gradient text-luxury-bg font-bold py-3.5 px-6 rounded-lg transition-transform hover:scale-[1.02] shadow-lg">
                         <i class="fa-solid fa-phone text-lg"></i>
-                        <span>Call: {{ \App\Models\Setting::get('phone', '0422 279 416') }}</span>
+                        <span>Call: {{ \App\Models\Setting::get('phone', '0426 141 315') }}</span>
                     </a>
                     
                     <!-- WhatsApp -->
-                    <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0422279416')) }}" 
+                    <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0426141315')) }}" 
                        target="_blank"
                        class="flex items-center justify-center space-x-3 w-full bg-[#25D366] hover:bg-[#20ba59] text-white font-bold py-3.5 px-6 rounded-lg transition-transform hover:scale-[1.02] shadow-lg">
                         <i class="fa-brands fa-whatsapp text-xl"></i>

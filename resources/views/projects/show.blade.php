@@ -119,11 +119,11 @@
 
                 <!-- Call to action icons -->
                 <div class="flex gap-4 pt-2">
-                    <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0422 279 416')) }}" 
+                    <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" 
                        class="flex-1 gold-gradient text-luxury-bg font-bold py-3.5 px-6 rounded shadow text-center hover:opacity-90 transition">
                         <i class="fa-solid fa-phone mr-2"></i>Call Upholsterer
                     </a>
-                    <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0422279416')) }}" 
+                    <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0426141315')) }}" 
                        target="_blank"
                        class="flex-1 bg-transparent text-[#25D366] hover:text-white border border-[#25D366] hover:bg-[#25D366] font-bold py-3.5 px-6 rounded text-center transition">
                         <i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp Us

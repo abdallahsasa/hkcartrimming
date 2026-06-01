@@ -13,7 +13,7 @@
             Transforming vehicle interiors with premium materials, luxury stitching, and expert craftsmanship. Custom leather trim, steering wheels, and roof lining.
         </p>
         <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
-            <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0422 279 416')) }}" 
+            <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" 
                class="w-full sm:w-auto gold-gradient text-luxury-bg font-bold py-3.5 px-8 rounded border border-gold-500 shadow-lg text-center hover:opacity-90 hover:scale-105 transform transition duration-300">
                 <i class="fa-solid fa-phone mr-2"></i>Call Now
             </a>
@@ -401,8 +401,8 @@
                         </div>
                         <div>
                             <span class="text-xs text-luxury-muted block">Direct Phone Line</span>
-                            <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0422 279 416')) }}" class="text-white hover:text-gold-500 font-bold transition">
-                                {{ \App\Models\Setting::get('phone', '0422 279 416') }}
+                            <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" class="text-white hover:text-gold-500 font-bold transition">
+                                {{ \App\Models\Setting::get('phone', '0426 141 315') }}
                             </a>
                         </div>
                     </div>
@@ -413,7 +413,7 @@
                         </div>
                         <div>
                             <span class="text-xs text-luxury-muted block">WhatsApp Support</span>
-                            <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0422279416')) }}" target="_blank" class="text-white hover:text-gold-500 font-bold transition">
+                            <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0426141315')) }}" target="_blank" class="text-white hover:text-gold-500 font-bold transition">
                                 Send WhatsApp Message
                             </a>
                         </div>
@@ -483,7 +483,7 @@
                             <label for="phone" class="block text-xs uppercase tracking-wider text-luxury-muted font-bold mb-1.5">Phone Number *</label>
                             <input type="tel" id="phone" name="phone" required value="{{ old('phone') }}"
                                    class="w-full bg-luxury-card border border-luxury-border rounded px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition" 
-                                   placeholder="e.g. 0422 279 416">
+                                   placeholder="e.g. 0426 141 315">
                             @error('phone')
                                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                             @enderror

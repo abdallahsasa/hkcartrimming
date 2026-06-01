@@ -186,7 +186,7 @@
             Get a tailored quote for {{ strtolower($service->title) }} from HK Car Trimming. Complete the quick form on our contact page or speak directly with our team.
         </p>
         <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2">
-            <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0422 279 416')) }}" 
+            <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" 
                class="w-full sm:w-auto gold-gradient text-luxury-bg font-bold py-3.5 px-8 rounded border border-gold-500 shadow-lg text-center hover:opacity-90 transition duration-300">
                 <i class="fa-solid fa-phone mr-2"></i>Call Now
             </a>

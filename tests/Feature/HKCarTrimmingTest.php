@@ -18,7 +18,7 @@ class HKCarTrimmingTest extends TestCase
 
         // Initialize default settings for testing
         Setting::set('business_name', 'HK Car Trimming', 'General');
-        Setting::set('phone', '0422 279 416', 'Contact');
+        Setting::set('phone', '0426 141 315', 'Contact');
         Setting::set('site_launched', '1', 'System'); // launched by default for other tests
     }
 
@@ -68,7 +68,7 @@ class HKCarTrimmingTest extends TestCase
 
         $response = $this->post(route('contact.store'), [
             'name' => 'Abdullah Alsasa',
-            'phone' => '0422 279 416',
+            'phone' => '0426 141 315',
             'email' => 'abdullah@example.com',
             'message' => 'Need to wrap my BMW steering wheel in leather.',
             'source' => 'Test Source',
@@ -81,7 +81,7 @@ class HKCarTrimmingTest extends TestCase
 
         $lead = Lead::first();
         $this->assertEquals('Abdullah Alsasa', $lead->name);
-        $this->assertEquals('0422 279 416', $lead->phone);
+        $this->assertEquals('0426 141 315', $lead->phone);
         $this->assertEquals('new', $lead->status);
     }
 

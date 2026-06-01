@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('meta_title', 'Contact HK Car Trimming | Custom Car Upholstery Victoria')
-@section('meta_description', 'Book an appointment with HK Car Trimming. Located in Victoria, Australia. Call us on 0422 279 416 or send an online quote inquiry for leather repairs, steering wheels, and roof lining.')
+@section('meta_description', 'Book an appointment with HK Car Trimming. Located in Victoria, Australia. Call us on 0426 141 315 or send an online quote inquiry for leather repairs, steering wheels, and roof lining.')
 
 @section('content')
 <!-- Header Page Banner -->
@@ -36,8 +36,8 @@
                         <i class="fa-solid fa-phone text-gold-500 text-2xl"></i>
                         <h4 class="text-white font-serif font-semibold text-lg">Call Us</h4>
                         <p class="text-xs text-luxury-muted">Direct bookings line:</p>
-                        <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0422 279 416')) }}" class="text-white font-bold hover:text-gold-500 transition block text-base">
-                            {{ \App\Models\Setting::get('phone', '0422 279 416') }}
+                        <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" class="text-white font-bold hover:text-gold-500 transition block text-base">
+                            {{ \App\Models\Setting::get('phone', '0426 141 315') }}
                         </a>
                     </div>
 
@@ -45,7 +45,7 @@
                         <i class="fa-brands fa-whatsapp text-green-500 text-2xl"></i>
                         <h4 class="text-white font-serif font-semibold text-lg">WhatsApp</h4>
                         <p class="text-xs text-luxury-muted">Quick mobile photos/messages:</p>
-                        <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0422279416')) }}" target="_blank" class="text-white font-bold hover:text-gold-500 transition block text-base">
+                        <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0426141315')) }}" target="_blank" class="text-white font-bold hover:text-gold-500 transition block text-base">
                             Send Message
                         </a>
                     </div>
@@ -120,7 +120,7 @@
                             <label for="phone" class="block text-xs uppercase tracking-wider text-luxury-muted font-bold mb-1.5">Phone Number *</label>
                             <input type="tel" id="phone" name="phone" required value="{{ old('phone') }}"
                                    class="w-full bg-luxury-bg border border-luxury-border rounded px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition" 
-                                   placeholder="e.g. 0422 279 416">
+                                   placeholder="e.g. 0426 141 315">
                             @error('phone')
                                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                             @enderror
