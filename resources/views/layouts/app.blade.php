@@ -115,6 +115,7 @@
                     <a href="{{ route('services.index') }}" class="text-gray-300 hover:text-gold-500 transition-colors py-2 {{ request()->routeIs('services.*') ? 'border-b-2 border-gold-500 text-gold-500' : '' }}">{{ __('Services') }}</a>
                     <a href="{{ route('projects.index') }}" class="text-gray-300 hover:text-gold-500 transition-colors py-2 {{ request()->routeIs('projects.*') ? 'border-b-2 border-gold-500 text-gold-500' : '' }}">{{ __('Projects') }}</a>
                     <a href="{{ route('gallery') }}" class="text-gray-300 hover:text-gold-500 transition-colors py-2 {{ request()->routeIs('gallery') ? 'border-b-2 border-gold-500 text-gold-500' : '' }}">{{ __('Gallery') }}</a>
+                    <a href="{{ route('blog.index') }}" class="text-gray-300 hover:text-gold-500 transition-colors py-2 {{ request()->routeIs('blog.*') ? 'border-b-2 border-gold-500 text-gold-500' : '' }}">{{ __('Blog') }}</a>
                     <a href="{{ route('about') }}" class="text-gray-300 hover:text-gold-500 transition-colors py-2 {{ request()->routeIs('about') ? 'border-b-2 border-gold-500 text-gold-500' : '' }}">{{ __('About') }}</a>
                     <a href="{{ route('contact') }}" class="text-gray-300 hover:text-gold-500 transition-colors py-2 {{ request()->routeIs('contact') ? 'border-b-2 border-gold-500 text-gold-500' : '' }}">{{ __('Contact') }}</a>
                     
@@ -156,6 +157,7 @@
                 <a href="{{ route('services.index') }}" class="block px-3 py-2.5 rounded-md text-base font-medium {{ request()->routeIs('services.*') ? 'bg-luxury-bg text-gold-500 font-semibold' : 'text-gray-300 hover:bg-luxury-bg' }}">{{ __('Services') }}</a>
                 <a href="{{ route('projects.index') }}" class="block px-3 py-2.5 rounded-md text-base font-medium {{ request()->routeIs('projects.*') ? 'bg-luxury-bg text-gold-500 font-semibold' : 'text-gray-300 hover:bg-luxury-bg' }}">{{ __('Projects') }}</a>
                 <a href="{{ route('gallery') }}" class="block px-3 py-2.5 rounded-md text-base font-medium {{ request()->routeIs('gallery') ? 'bg-luxury-bg text-gold-500 font-semibold' : 'text-gray-300 hover:bg-luxury-bg' }}">{{ __('Gallery') }}</a>
+                <a href="{{ route('blog.index') }}" class="block px-3 py-2.5 rounded-md text-base font-medium {{ request()->routeIs('blog.*') ? 'bg-luxury-bg text-gold-500 font-semibold' : 'text-gray-300 hover:bg-luxury-bg' }}">{{ __('Blog') }}</a>
                 <a href="{{ route('about') }}" class="block px-3 py-2.5 rounded-md text-base font-medium {{ request()->routeIs('about') ? 'bg-luxury-bg text-gold-500 font-semibold' : 'text-gray-300 hover:bg-luxury-bg' }}">{{ __('About') }}</a>
                 <a href="{{ route('contact') }}" class="block px-3 py-2.5 rounded-md text-base font-medium {{ request()->routeIs('contact') ? 'bg-luxury-bg text-gold-500 font-semibold' : 'text-gray-300 hover:bg-luxury-bg' }}">{{ __('Contact') }}</a>
                 
@@ -225,6 +227,7 @@
                         <li><a href="{{ route('services.index') }}" class="hover:text-gold-500 transition-colors">{{ __('Services') }}</a></li>
                         <li><a href="{{ route('projects.index') }}" class="hover:text-gold-500 transition-colors">{{ __('Projects') }}</a></li>
                         <li><a href="{{ route('gallery') }}" class="hover:text-gold-500 transition-colors">{{ __('Gallery') }}</a></li>
+                        <li><a href="{{ route('blog.index') }}" class="hover:text-gold-500 transition-colors">{{ __('Blog') }}</a></li>
                         <li><a href="{{ route('about') }}" class="hover:text-gold-500 transition-colors">{{ __('About') }}</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-gold-500 transition-colors">{{ __('Contact') }}</a></li>
                     </ul>

@@ -62,7 +62,7 @@
                 @if($project->hasMedia('project_before'))
                     <img src="{{ $project->getFirstMediaUrl('project_before', 'preview') }}" alt="Original interior state" class="absolute inset-0 w-full h-full object-cover">
                 @else
-                    <div class="absolute inset-0 w-full h-full bg-gray-800 flex items-center justify-center text-luxury-muted">Before Image</div>
+                    <img src="https://placehold.co/800x600/1c1917/b91c1c/png?text=Before+State" alt="Original interior state" class="absolute inset-0 w-full h-full object-cover">
                 @endif
                 <span class="absolute top-4 left-4 bg-red-600/90 text-white font-bold text-xs uppercase px-2.5 py-1 rounded tracking-widest z-20">Before</span>
 
@@ -71,7 +71,7 @@
                     @if($project->hasMedia('project_after'))
                         <img src="{{ $project->getFirstMediaUrl('project_after', 'preview') }}" alt="Completed trim state" class="absolute inset-0 w-full h-full max-w-none object-cover" id="after-img">
                     @else
-                        <div class="absolute inset-0 w-full h-full bg-gold-600/20 flex items-center justify-center text-gold-500">After Image</div>
+                        <img src="https://placehold.co/800x600/1c1917/15803d/png?text=After+State" alt="Completed trim state" class="absolute inset-0 w-full h-full max-w-none object-cover" id="after-img">
                     @endif
                     <span class="absolute top-4 right-4 bg-green-600/90 text-white font-bold text-xs uppercase px-2.5 py-1 rounded tracking-widest z-20">After</span>
                 </div>
@@ -245,9 +245,10 @@
                                      class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                                      loading="lazy">
                             @else
-                                <div class="w-full h-full bg-gradient-to-br from-luxury-card to-luxury-bg flex items-center justify-center">
-                                    <i class="fa-solid fa-car text-gold-500 text-4xl opacity-40"></i>
-                                </div>
+                                <img src="https://placehold.co/800x600/1c1917/d4af37/png?text={{ urlencode($relProj->title) }}" 
+                                     alt="{{ $relProj->title }}" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                     loading="lazy">
                             @endif
                         </div>
 

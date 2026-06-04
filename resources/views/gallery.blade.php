@@ -43,9 +43,10 @@
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                              loading="lazy">
                     @else
-                        <div class="w-full h-full bg-gradient-to-br from-luxury-card to-luxury-bg flex items-center justify-center">
-                            <i class="fa-solid fa-camera text-gold-500 text-3xl opacity-35"></i>
-                        </div>
+                        <img src="https://placehold.co/600x600/1c1917/d4af37/png?text={{ urlencode($item->title ?: 'Bespoke Trimming') }}" 
+                             alt="{{ $item->alt_text ?: $item->title ?: 'HK Car Trimming work' }}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             loading="lazy">
                     @endif
                     
                     <!-- Overlay link to Project or Service details -->

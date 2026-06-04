@@ -8,6 +8,7 @@ use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Models\User;
+use App\Models\Post;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -325,6 +326,69 @@ class DatabaseSeeder extends Seeder
                 }
             } catch (\Exception $e) {
                 $this->command->warn("Could not download before/after images for project {$project->title}: " . $e->getMessage());
+            }
+        }
+
+        // 7. Seed Blog Posts
+        $this->command->info('Seeding blog posts...');
+        $blogPosts = [
+            [
+                'title' => 'How to Clean and Maintain Premium Leather Car Seats',
+                'title_ar' => 'كيفية تنظيف وصيانة مقاعد السيارة الجلدية الفاخرة',
+                'excerpt' => 'Learn the best products, tools, and steps to keep your vehicle\'s leather seats looking and feeling brand new under the sun.',
+                'excerpt_ar' => 'تعلم أفضل المنتجات والأدوات والخطوات للحفاظ على مقاعد سيارتك الجلدية لتبدو وكأنها جديدة تمامًا تحت أشعة الشمس.',
+                'content' => '<h2>The Golden Rules of Leather Care</h2><p>Leather seats require regular maintenance to prevent cracking and discoloration. Here are the main steps:</p><ol><li><strong>Vacuum thoroughly:</strong> Remove debris from seams and folds to prevent scratching during cleaning.</li><li><strong>Use a dedicated leather cleaner:</strong> Gently scrub with a soft-bristled brush.</li><li><strong>Condition:</strong> Apply a high-quality leather conditioner with UV protection to restore moisture.</li></ol>',
+                'content_ar' => '<h2>القواعد الذهبية للعناية بالجلد</h2><p>تتطلب المقاعد الجلدية صيانة منتظمة لمنع التشققات وتغير اللون. إليك الخطوات الرئيسية:</p><ol><li><strong>التنظيف بالمكنسة الكهربائية:</strong> أزل الأتربة والأوساخ من الخياطة والثنايا لمنع الخدوش أثناء التنظيف.</li><li><strong>منظف جلد مخصص:</strong> افرك السطح بلطف باستخدام فرشاة ناعمة الشعيرات.</li><li><strong>ترطيب الجلد:</strong> ضع مرطباً ممتازاً للجلد يحتوي على واقٍ من الأشعة فوق البنفسجية لاستعادة الرطوبة.</li></ol>',
+                'is_published' => true,
+                'published_at' => now()->subDays(2),
+                'image_url' => 'https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=800',
+            ],
+            [
+                'title' => 'Alcantara vs Leather: Which is Better for Your Steering Wheel?',
+                'title_ar' => 'الألكنتارا مقابل الجلد: أيهما أفضل لمقود سيارتك؟',
+                'excerpt' => 'A detailed comparison of Alcantara and premium Nappa leather for custom steering wheel re-wraps, evaluating grip, durability, and aesthetics.',
+                'excerpt_ar' => 'مقارنة مفصلة بين الألكنتارا وجلد النابا الفاخر لتغليف مقود السيارة، مع تقييم قوة القبضة، المتانة، والمظهر الجمالي.',
+                'content' => '<h2>Choosing the Perfect Material</h2><p>Alcantara offers unmatched sportiness and a high-grip profile, making it a favorite for race-inspired builds. However, it absorbs oils from your hands and requires regular cleaning. Leather offers classical luxury, outstanding durability, and is much easier to wipe clean.</p>',
+                'content_ar' => '<h2>اختيار المادة المثالية للمقود</h2><p>توفر الألكنتارا طابعاً رياضياً لا مثيل له مع قبضة ممتازة، مما يجعلها الخيار المفضل للمقود المستوحى من السباقات. ومع ذلك، فهي تمتص الزيوت من اليدين وتتطلب تنظيفاً منتظماً. في المقابل، يوفر الجلد فخامة كلاسيكية، ومتانة فائقة، وهو أسهل بكثير في التنظيف بالمسح.</p>',
+                'is_published' => true,
+                'published_at' => now()->subDay(),
+                'image_url' => 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=800',
+            ],
+            [
+                'title' => 'Prevent Sagging: How to Protect Your Roof Lining from the Sun',
+                'title_ar' => 'تجنب الترهل: كيفية حماية بطانة سقف سيارتك من الشمس',
+                'excerpt' => 'Discover the primary causes of sagging headliners and professional tricks to extend the lifespan of your roof lining under the Australian sun.',
+                'excerpt_ar' => 'اكتشف الأسباب الرئيسية لترهل بطانة السقف والحيل الاحترافية لإطالة عمر بطانة سقف سيارتك تحت أشعة الشمس الأسترالية الحارقة.',
+                'content' => '<h2>Why Headliners Sag</h2><p>Under severe heat, the foam backing of the headliner fabric degrades and crumbles, separating from the roof board. To prevent this, park in the shade, use high-quality windshield sunshades, and maintain proper cabin ventilation.</p>',
+                'content_ar' => '<h2>لماذا تترهل بطانة السقف</h2><p>تحت درجات الحرارة المرتفعة، تتحلل الرغوة الخلفية لبطانة السقف وتتفتت، مما يؤدي إلى انفصال القماش عن لوح السقف. لتجنب ذلك، احرص على ركن السيارة في الظل، واستخدام واقيات الشمس عالية الجودة للزجاج الأمامي، والحفاظ على تهوية جيدة للمقصورة.</p>',
+                'is_published' => true,
+                'published_at' => now(),
+                'image_url' => 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800',
+            ],
+        ];
+
+        foreach ($blogPosts as $postData) {
+            $post = Post::updateOrCreate(
+                ['slug' => Str::slug($postData['title'])],
+                [
+                    'title' => $postData['title'],
+                    'title_ar' => $postData['title_ar'],
+                    'excerpt' => $postData['excerpt'],
+                    'excerpt_ar' => $postData['excerpt_ar'],
+                    'content' => $postData['content'],
+                    'content_ar' => $postData['content_ar'],
+                    'is_published' => $postData['is_published'],
+                    'published_at' => $postData['published_at'],
+                ]
+            );
+
+            try {
+                if (!$post->hasMedia('post_featured')) {
+                    $post->addMediaFromUrl($postData['image_url'])
+                        ->toMediaCollection('post_featured');
+                }
+            } catch (\Exception $e) {
+                $this->command->warn("Could not download cover image for post {$post->title}: " . $e->getMessage());
             }
         }
 

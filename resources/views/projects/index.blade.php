@@ -46,9 +46,10 @@
                                      class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                                      loading="lazy">
                             @else
-                                <div class="w-full h-full bg-gradient-to-br from-luxury-card to-luxury-bg flex items-center justify-center">
-                                    <i class="fa-solid fa-car text-gold-500 text-4xl opacity-40"></i>
-                                </div>
+                                <img src="https://placehold.co/800x600/1c1917/d4af37/png?text={{ urlencode($project->title) }}" 
+                                     alt="{{ $project->title }}" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                     loading="lazy">
                             @endif
                             <span class="absolute bottom-4 left-4 bg-luxury-bg/90 backdrop-blur-sm text-gold-500 font-semibold text-xs px-3 py-1 rounded border border-luxury-border">
                                 {{ $project->service->title ?? 'Custom Upholstery' }}

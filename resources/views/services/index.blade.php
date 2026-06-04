@@ -31,9 +31,10 @@
                                      class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                                      loading="lazy">
                             @else
-                                <div class="w-full h-full bg-gradient-to-br from-luxury-card to-luxury-bg flex items-center justify-center">
-                                    <i class="fa-solid fa-car-side text-gold-500 text-4xl opacity-40"></i>
-                                </div>
+                                <img src="https://placehold.co/800x600/1c1917/d4af37/png?text={{ urlencode($service->title) }}" 
+                                     alt="{{ $service->title }}" 
+                                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                     loading="lazy">
                             @endif
                         </div>
                         

@@ -53,9 +53,10 @@
                                      class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                                      loading="lazy">
                             @else
-                                <div class="w-full h-full bg-gradient-to-br from-luxury-card to-luxury-bg flex items-center justify-center">
-                                    <i class="fa-solid fa-car-side text-gold-500 text-4xl opacity-40"></i>
-                                </div>
+                                <img src="https://placehold.co/800x600/1c1917/d4af37/png?text={{ urlencode($service->title) }}" 
+                                     alt="{{ $service->title }}" 
+                                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                     loading="lazy">
                             @endif
                         </div>
                         
@@ -107,7 +108,7 @@
                 @if($featured->hasMedia('project_before'))
                     <img src="{{ $featured->getFirstMediaUrl('project_before', 'preview') }}" alt="Before Upholstery" class="absolute inset-0 w-full h-full object-cover">
                 @else
-                    <div class="absolute inset-0 w-full h-full bg-gray-800 flex items-center justify-center text-luxury-muted">Before Image</div>
+                    <img src="https://placehold.co/800x600/1c1917/b91c1c/png?text=Before+State" alt="Before Upholstery" class="absolute inset-0 w-full h-full object-cover">
                 @endif
                 <span class="absolute top-4 left-4 bg-red-600/90 text-white font-bold text-xs uppercase px-2.5 py-1 rounded tracking-widest z-20">Before</span>
 
@@ -116,7 +117,7 @@
                     @if($featured->hasMedia('project_after'))
                         <img src="{{ $featured->getFirstMediaUrl('project_after', 'preview') }}" alt="After Upholstery" class="absolute inset-0 w-full h-full max-w-none object-cover" id="after-img">
                     @else
-                        <div class="absolute inset-0 w-full h-full bg-gold-600/20 flex items-center justify-center text-gold-500">After Image</div>
+                        <img src="https://placehold.co/800x600/1c1917/15803d/png?text=After+State" alt="After Upholstery" class="absolute inset-0 w-full h-full max-w-none object-cover" id="after-img">
                     @endif
                     <span class="absolute top-4 right-4 bg-green-600/90 text-white font-bold text-xs uppercase px-2.5 py-1 rounded tracking-widest z-20">After</span>
                 </div>
@@ -222,9 +223,10 @@
                                      class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                                      loading="lazy">
                             @else
-                                <div class="w-full h-full bg-gradient-to-br from-luxury-card to-luxury-bg flex items-center justify-center">
-                                    <i class="fa-solid fa-car text-gold-500 text-4xl opacity-40"></i>
-                                </div>
+                                <img src="https://placehold.co/800x600/1c1917/d4af37/png?text={{ urlencode($project->title) }}" 
+                                     alt="{{ $project->title }}" 
+                                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                     loading="lazy">
                             @endif
                             <span class="absolute bottom-4 left-4 bg-luxury-bg/85 backdrop-blur-sm text-gold-500 font-semibold text-xs px-3 py-1 rounded border border-luxury-border">
                                 {{ $project->service->title ?? 'Custom Upholstery' }}

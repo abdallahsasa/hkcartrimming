@@ -3,7 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Models\Lead;
-use Filament\Tables\Actions\EditAction;
+use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
