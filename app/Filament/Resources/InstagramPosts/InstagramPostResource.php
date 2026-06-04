@@ -18,7 +18,7 @@ class InstagramPostResource extends Resource
 {
     protected static ?string $model = InstagramPost::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedGlobeAlt;
 
     public static function form(Schema $schema): Schema
     {
