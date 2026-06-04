@@ -436,7 +436,7 @@
 
                 <!-- Google Maps Embed -->
                 <div class="w-full h-80 bg-gray-900 border border-luxury-border rounded-lg overflow-hidden shadow">
-                    <iframe src="{{ \App\Models\Setting::get('google_maps_embed_url', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d3221376.104273574!2d141.28420443912952!3d-37.00938446272583!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad646b5d2ba4df7%3A0x40579a7b10f2bb0!2sVictoria%2C%20Australia!5e0!3m2!1sen!2sus!4v1714500000000!5m2!1sen!2sus') }}" 
+                    <iframe src="{{ \App\Models\Setting::get('google_maps_embed_url', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1619902.7319043542!2d144.1704258327159!3d-37.27134575307374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad464700d20038b%3A0x5045675218ce6e0!2sVictoria!5e0!3m2!1sen!2sau!4v1717531200000!5m2!1sen!2sau') }}" 
                             width="100%" 
                             height="100%" 
                             style="border:0;" 
