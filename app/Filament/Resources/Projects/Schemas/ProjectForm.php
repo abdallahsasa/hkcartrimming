@@ -22,10 +22,10 @@ class ProjectForm
     {
         return $schema
             ->components([
-                Grid::make(3)
+                Grid::make(1)
                     ->schema([
                         Grid::make(1)
-                            ->columnSpan(2)
+                            ->columnSpan(4)
                             ->schema([
                                 Section::make('Case Study / Project Details')
                                     ->schema([
@@ -43,7 +43,7 @@ class ProjectForm
 
                                 Section::make('Vehicle & Location Details')
                                     ->schema([
-                                        Grid::make(3)->schema([
+                                        Grid::make(5)->schema([
                                             TextInput::make('vehicle_brand')
                                                 ->required()
                                                 ->maxLength(100),
@@ -52,8 +52,6 @@ class ProjectForm
                                                 ->maxLength(100),
                                             TextInput::make('vehicle_year')
                                                 ->numeric(),
-                                        ]),
-                                        Grid::make(2)->schema([
                                             TextInput::make('location')
                                                 ->maxLength(255),
                                             DatePicker::make('completion_date')
@@ -73,7 +71,7 @@ class ProjectForm
                                                             ->required()
                                                             ->maxLength(255)
                                                             ->live(onBlur: true)
-                                                            ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                                                            ->afterStateUpdated(fn(Set $set, ?string $state) => $set('slug', Str::slug($state))),
                                                         Textarea::make('problem_description')
                                                             ->label('Before / The Problem')
                                                             ->rows(3)
@@ -119,7 +117,7 @@ class ProjectForm
                             ]),
 
                         Grid::make(1)
-                            ->columnSpan(1)
+                            ->columnSpan(3)
                             ->schema([
                                 Section::make('Status & Showcase')
                                     ->schema([
