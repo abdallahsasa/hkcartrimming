@@ -39,8 +39,10 @@ $defineRoutes = function () {
     Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 };
 
-// 1. Register default routes without prefix (resolves /about, /contact, etc.)
-Route::group([], $defineRoutes);
+// Redirect root to /en by default
+Route::get('/', function () {
+    return redirect('/en');
+});
 
-// 2. Register routes with optional prefix last (resolves /ar/about and handles URL generation defaults)
-Route::prefix('{locale?}')->where(['locale' => 'ar|en'])->group($defineRoutes);
+// Register routes with mandatory locale prefix
+Route::prefix('{locale}')->where(['locale' => 'ar|en'])->group($defineRoutes);

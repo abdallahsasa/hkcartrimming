@@ -52,7 +52,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div class="space-y-4">
                 <a href="{{ route('services.index') }}" class="text-gold-500 hover:text-white transition text-xs font-bold uppercase tracking-widest inline-flex items-center">
-                    <i class="fa-solid fa-arrow-left mr-2"></i> All Services
+                    <i class="fa-solid fa-arrow-left mr-2 {{ app()->getLocale() === 'ar' ? 'rotate-180' : '' }}"></i> {{ __('All Services') }}
                 </a>
                 <h1 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight leading-tight">
                     {{ $service->title }}
@@ -91,8 +91,14 @@
 <section class="py-20 bg-luxury-card border-t border-b border-luxury-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12">
-            <span class="text-gold-500 text-xs font-bold uppercase tracking-widest">Our Work</span>
-            <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white mt-1">Related {{ $service->title }} Projects</h2>
+            <span class="text-gold-500 text-xs font-bold uppercase tracking-widest">{{ __('Our Work') }}</span>
+            <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white mt-1">
+                @if(app()->getLocale() === 'ar')
+                    مشاريع {{ $service->title }} ذات صلة
+                @else
+                    Related {{ $service->title }} Projects
+                @endif
+            </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -128,7 +134,7 @@
                     <div class="p-6 pt-0">
                         <a href="{{ route('projects.show', $project->slug) }}" 
                            class="inline-flex items-center text-sm font-semibold text-gold-500 hover:text-white transition duration-300">
-                            View Case Study <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                            {{ __('View Case Study') }} <i class="fa-solid fa-arrow-right ml-2 text-xs {{ app()->getLocale() === 'ar' ? 'rotate-180' : '' }}"></i>
                         </a>
                     </div>
                 </div>
@@ -143,8 +149,8 @@
 <section class="py-20 bg-luxury-bg">
     <div class="max-w-4xl mx-auto px-4">
         <div class="text-center mb-12">
-            <span class="text-gold-500 text-xs font-bold uppercase tracking-widest">Questions & Answers</span>
-            <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white mt-1">Frequently Asked Questions</h2>
+            <span class="text-gold-500 text-xs font-bold uppercase tracking-widest">{{ __('Questions & Answers') }}</span>
+            <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white mt-1">{{ __('Frequently Asked Questions') }}</h2>
         </div>
 
         <div class="space-y-4">
@@ -182,18 +188,22 @@
 <!-- Booking CTA Form Card -->
 <section class="py-16 bg-luxury-card border-t border-luxury-border relative text-center">
     <div class="max-w-3xl mx-auto px-4 space-y-6">
-        <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white">Ready to Restore Your Interior?</h2>
+        <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white">{{ __('Ready to Restore Your Interior?') }}</h2>
         <p class="text-luxury-muted text-sm sm:text-base">
-            Get a tailored quote for {{ strtolower($service->title) }} from HK Car Trimming. Complete the quick form on our contact page or speak directly with our team.
+            @if(app()->getLocale() === 'ar')
+                احصل على عرض أسعار مخصص لـ {{ strtolower($service->title) }} من إتش كيه لتنجيد السيارات. أكمل النموذج السريع على صفحة الاتصال بنا أو تحدث مباشرة مع فريقنا.
+            @else
+                Get a tailored quote for {{ strtolower($service->title) }} from HK Car Trimming. Complete the quick form on our contact page or speak directly with our team.
+            @endif
         </p>
         <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2">
             <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" 
                class="w-full sm:w-auto gold-gradient text-luxury-bg font-bold py-3.5 px-8 rounded border border-gold-500 shadow-lg text-center hover:opacity-90 transition duration-300">
-                <i class="fa-solid fa-phone mr-2"></i>Call Now
+                <i class="fa-solid fa-phone mr-2"></i>{{ __('Call Now') }}
             </a>
             <a href="{{ route('contact', ['ref' => $service->slug]) }}" 
                class="w-full sm:w-auto bg-transparent text-white border border-gray-600 hover:border-gold-500 hover:text-gold-500 font-bold py-3.5 px-8 rounded text-center transition duration-300">
-                Inquire Online
+                {{ __('Inquire Online') }}
             </a>
         </div>
     </div>

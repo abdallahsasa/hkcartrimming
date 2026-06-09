@@ -126,7 +126,7 @@
                             العربية
                         </a>
                     @else
-                        <a href="{{ route(request()->route()->getName() ?? 'home', array_merge(request()->route()->parameters(), ['locale' => null])) }}" 
+                        <a href="{{ route(request()->route()->getName() ?? 'home', array_merge(request()->route()->parameters(), ['locale' => 'en'])) }}" 
                            class="text-gold-500 border border-gold-500/30 hover:border-gold-500 px-3 py-1 rounded text-xs font-bold transition">
                             English
                         </a>
@@ -169,7 +169,7 @@
                             العربية
                         </a>
                     @else
-                        <a href="{{ route(request()->route()->getName() ?? 'home', array_merge(request()->route()->parameters(), ['locale' => null])) }}" 
+                        <a href="{{ route(request()->route()->getName() ?? 'home', array_merge(request()->route()->parameters(), ['locale' => 'en'])) }}" 
                            class="block px-3 py-2.5 text-gold-500 font-bold uppercase tracking-wider text-base">
                             English
                         </a>

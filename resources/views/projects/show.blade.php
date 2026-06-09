@@ -39,10 +39,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="space-y-4">
             <a href="{{ route('projects.index') }}" class="text-gold-500 hover:text-white transition text-xs font-bold uppercase tracking-widest inline-flex items-center">
-                <i class="fa-solid fa-arrow-left mr-2"></i> All Projects
+                <i class="fa-solid fa-arrow-left mr-2 {{ app()->getLocale() === 'ar' ? 'rotate-180' : '' }}"></i> {{ __('All Projects') }}
             </a>
             <span class="text-luxury-muted text-xs uppercase tracking-widest block font-semibold">
-                {{ $project->vehicle_brand }} {{ $project->vehicle_model }} ({{ $project->vehicle_year ?? 'N/A' }}) Case Study
+                @if(app()->getLocale() === 'ar')
+                    دراسة حالة {{ $project->vehicle_brand }} {{ $project->vehicle_model }} ({{ $project->vehicle_year ?? 'N/A' }})
+                @else
+                    {{ $project->vehicle_brand }} {{ $project->vehicle_model }} ({{ $project->vehicle_year ?? 'N/A' }}) Case Study
+                @endif
             </span>
             <h1 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight leading-tight">
                 {{ $project->title }}
@@ -64,7 +68,7 @@
                 @else
                     <img src="https://placehold.co/800x600/1c1917/b91c1c/png?text=Before+State" alt="Original interior state" class="absolute inset-0 w-full h-full object-cover">
                 @endif
-                <span class="absolute top-4 left-4 bg-red-600/90 text-white font-bold text-xs uppercase px-2.5 py-1 rounded tracking-widest z-20">Before</span>
+                <span class="absolute top-4 left-4 bg-red-600/90 text-white font-bold text-xs uppercase px-2.5 py-1 rounded tracking-widest z-20">{{ __('Before') }}</span>
 
                 <!-- After image (overlay with dynamic width) -->
                 <div class="absolute inset-0 w-full h-full overflow-hidden" id="after-img-container" style="width: 50%;">
@@ -73,7 +77,7 @@
                     @else
                         <img src="https://placehold.co/800x600/1c1917/15803d/png?text=After+State" alt="Completed trim state" class="absolute inset-0 w-full h-full max-w-none object-cover" id="after-img">
                     @endif
-                    <span class="absolute top-4 right-4 bg-green-600/90 text-white font-bold text-xs uppercase px-2.5 py-1 rounded tracking-widest z-20">After</span>
+                    <span class="absolute top-4 right-4 bg-green-600/90 text-white font-bold text-xs uppercase px-2.5 py-1 rounded tracking-widest z-20">{{ __('After') }}</span>
                 </div>
 
                 <!-- Slider bar & controller -->
@@ -89,29 +93,39 @@
 
             <!-- SPECIFICATIONS PANEL -->
             <div class="space-y-6">
-                <span class="bg-gold-500/10 border border-gold-500/30 text-gold-500 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Specifications</span>
-                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">Project Blueprint</h2>
+                <span class="bg-gold-500/10 border border-gold-500/30 text-gold-500 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">{{ __('Specifications') }}</span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">{{ __('Project Blueprint') }}</h2>
                 
                 <div class="grid grid-cols-2 gap-6 bg-luxury-card border border-luxury-border p-6 rounded-lg shadow-lg text-sm text-gray-300">
                     <div>
-                        <span class="text-xs text-luxury-muted block mb-0.5">Vehicle Brand</span>
+                        <span class="text-xs text-luxury-muted block mb-0.5">{{ __('Vehicle Brand') }}</span>
                         <strong class="text-white text-base">{{ $project->vehicle_brand }}</strong>
                     </div>
                     <div>
-                        <span class="text-xs text-luxury-muted block mb-0.5">Vehicle Model</span>
+                        <span class="text-xs text-luxury-muted block mb-0.5">{{ __('Vehicle Model') }}</span>
                         <strong class="text-white text-base">{{ $project->vehicle_model }}</strong>
                     </div>
                     <div>
-                        <span class="text-xs text-luxury-muted block mb-0.5">Completion Date</span>
-                        <strong class="text-white text-base">{{ $project->completion_date ? $project->completion_date->format('M Y') : 'N/A' }}</strong>
+                        <span class="text-xs text-luxury-muted block mb-0.5">{{ __('Completion Date') }}</span>
+                        <strong class="text-white text-base">
+                            @if($project->completion_date)
+                                @if(app()->getLocale() === 'ar')
+                                    {{ $project->completion_date->translatedFormat('F Y') }}
+                                @else
+                                    {{ $project->completion_date->format('M Y') }}
+                                @endif
+                            @else
+                                {{ __('N/A') }}
+                            @endif
+                        </strong>
                     </div>
                     <div>
-                        <span class="text-xs text-luxury-muted block mb-0.5">Service Category</span>
-                        <strong class="text-white text-base">{{ $project->service->title ?? 'Custom Upholstery' }}</strong>
+                        <span class="text-xs text-luxury-muted block mb-0.5">{{ __('Service Category') }}</span>
+                        <strong class="text-white text-base">{{ $project->service->title ?? __('Custom Upholstery') }}</strong>
                     </div>
                     @if($project->location)
                         <div class="col-span-2">
-                            <span class="text-xs text-luxury-muted block mb-0.5">Location</span>
+                            <span class="text-xs text-luxury-muted block mb-0.5">{{ __('Location') }}</span>
                             <strong class="text-white text-base"><i class="fa-solid fa-location-dot text-gold-500 mr-2"></i>{{ $project->location }}</strong>
                         </div>
                     @endif
@@ -121,12 +135,12 @@
                 <div class="flex gap-4 pt-2">
                     <a href="tel:{{ str_replace(' ', '', \App\Models\Setting::get('phone', '0426 141 315')) }}" 
                        class="flex-1 gold-gradient text-luxury-bg font-bold py-3.5 px-6 rounded shadow text-center hover:opacity-90 transition">
-                        <i class="fa-solid fa-phone mr-2"></i>Call Upholsterer
+                        <i class="fa-solid fa-phone mr-2"></i>{{ __('Call Upholsterer') }}
                     </a>
                     <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0426141315')) }}" 
                        target="_blank"
                        class="flex-1 bg-transparent text-[#25D366] hover:text-white border border-[#25D366] hover:bg-[#25D366] font-bold py-3.5 px-6 rounded text-center transition">
-                        <i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp Us
+                        <i class="fa-brands fa-whatsapp mr-2"></i>{{ __('WhatsApp Us') }}
                     </a>
                 </div>
             </div>
@@ -165,7 +179,7 @@
                 @if($project->problem_description)
                     <div class="space-y-3">
                         <h3 class="text-xl font-serif font-bold text-white flex items-center">
-                            <i class="fa-solid fa-circle-exclamation text-red-500 mr-2.5"></i>The Problem
+                            <i class="fa-solid fa-circle-exclamation text-red-500 mr-2.5"></i>{{ __('The Problem') }}
                         </h3>
                         <p class="text-sm text-luxury-muted leading-relaxed">
                             {{ $project->problem_description }}
@@ -176,7 +190,7 @@
                 @if($project->materials_used)
                     <div class="space-y-3">
                         <h3 class="text-xl font-serif font-bold text-white flex items-center">
-                            <i class="fa-solid fa-gem text-gold-500 mr-2.5"></i>Materials Used
+                            <i class="fa-solid fa-gem text-gold-500 mr-2.5"></i>{{ __('Materials Used') }}
                         </h3>
                         <p class="text-sm text-luxury-muted leading-relaxed">
                             {{ $project->materials_used }}
@@ -189,7 +203,7 @@
             <div class="lg:col-span-2 space-y-6">
                 <div class="space-y-3">
                     <h3 class="text-xl font-serif font-bold text-white flex items-center">
-                        <i class="fa-solid fa-circle-check text-green-500 mr-2.5"></i>Work Completed
+                        <i class="fa-solid fa-circle-check text-green-500 mr-2.5"></i>{{ __('Work Completed') }}
                     </h3>
                     <div class="prose prose-invert prose-gold leading-relaxed text-gray-300 text-sm">
                         {!! $project->work_completed !!}
@@ -198,7 +212,7 @@
 
                 @if($project->result_summary)
                     <div class="p-6 bg-luxury-card border border-luxury-border rounded-lg space-y-3 mt-8">
-                        <h4 class="text-white font-serif font-semibold text-lg">Final Outcome</h4>
+                        <h4 class="text-white font-serif font-semibold text-lg">{{ __('Final Outcome') }}</h4>
                         <p class="text-sm text-luxury-muted leading-relaxed">
                             {{ $project->result_summary }}
                         </p>
@@ -210,8 +224,8 @@
         <!-- EXTRA GALLERY -->
         @if($project->hasMedia('project_gallery') && $project->getMedia('project_gallery')->count() > 0)
             <div class="space-y-6 pt-12 border-t border-luxury-border">
-                <h3 class="text-2xl font-serif font-bold text-white text-center">Project Gallery</h3>
-                <p class="text-center text-xs text-luxury-muted max-w-sm mx-auto">Explore high-resolution angles of the final completed trimming work.</p>
+                <h3 class="text-2xl font-serif font-bold text-white text-center">{{ __('Project Gallery') }}</h3>
+                <p class="text-center text-xs text-luxury-muted max-w-sm mx-auto">{{ __('Explore high-resolution angles of the final completed trimming work.') }}</p>
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     @foreach($project->getMedia('project_gallery') as $media)
                         <div class="bg-luxury-card border border-luxury-border rounded-lg overflow-hidden aspect-square shadow hover:border-gold-500 transition duration-300">
@@ -229,8 +243,8 @@
 <section class="py-24 bg-luxury-card border-t border-luxury-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12">
-            <span class="text-gold-500 text-xs font-bold uppercase tracking-widest">Recommended Work</span>
-            <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white mt-1">Other Dynamic Transformations</h2>
+            <span class="text-gold-500 text-xs font-bold uppercase tracking-widest">{{ __('Recommended Work') }}</span>
+            <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white mt-1">{{ __('Other Dynamic Transformations') }}</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -266,7 +280,7 @@
                     <div class="p-6 pt-0">
                         <a href="{{ route('projects.show', $relProj->slug) }}" 
                            class="inline-flex items-center text-sm font-semibold text-gold-500 hover:text-white transition duration-300">
-                            View Case Study <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                            {{ __('View Case Study') }} <i class="fa-solid fa-arrow-right ml-2 text-xs {{ app()->getLocale() === 'ar' ? 'rotate-180' : '' }}"></i>
                         </a>
                     </div>
                 </div>

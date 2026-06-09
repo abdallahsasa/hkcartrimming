@@ -28,7 +28,7 @@ class SetLocale
 
         // Configure URL default parameters for dynamic routing prefix injection
         URL::defaults([
-            'locale' => app()->getLocale() === 'en' ? null : app()->getLocale(),
+            'locale' => app()->getLocale(),
         ]);
 
         // Forget the locale parameter so it is not passed to controller actions
