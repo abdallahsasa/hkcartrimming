@@ -8,15 +8,15 @@
 @if($service->faqs->count() > 0)
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
+    "@@context": "https://schema.org",
+    "@@type": "FAQPage",
     "mainEntity": [
         @foreach($service->faqs as $faq)
         {
-            "@type": "Question",
+            "@@type": "Question",
             "name": "{{ addslashes($faq->question) }}",
             "acceptedAnswer": {
-                "@type": "Answer",
+                "@@type": "Answer",
                 "text": "{{ addslashes(strip_tags($faq->answer)) }}"
             }
         }{{ !$loop->last ? ',' : '' }}
@@ -29,16 +29,16 @@
 <!-- Service Schema Markup -->
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "Service",
+    "@@context": "https://schema.org",
+    "@@type": "Service",
     "serviceType": "{{ addslashes($service->title) }}",
     "provider": {
-        "@type": "AutoBodyShop",
+        "@@type": "AutoBodyShop",
         "name": "{{ \App\Models\Setting::get('business_name', 'HK Car Trimming') }}"
     },
     "description": "{{ addslashes($service->short_description) }}",
     "areaServed": {
-        "@type": "AdministrativeArea",
+        "@@type": "AdministrativeArea",
         "name": "Victoria, Australia"
     }
 }
