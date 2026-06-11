@@ -30,9 +30,9 @@ class HKCarTrimmingTest extends TestCase
         Setting::set('site_launched', '0', 'System'); // explicitly unlaunch
 
         $response = $this->get('/');
-        $response->assertRedirect(route('coming-soon'));
+        $response->assertRedirect(route('coming-soon', ['locale' => 'en']));
 
-        $comingSoonResponse = $this->get('/coming-soon');
+        $comingSoonResponse = $this->get(route('coming-soon', ['locale' => 'en']));
         $comingSoonResponse->assertStatus(200);
     }
 
@@ -44,7 +44,7 @@ class HKCarTrimmingTest extends TestCase
         Setting::set('site_launched', '0', 'System'); // explicitly unlaunch
         $admin = User::factory()->create();
 
-        $response = $this->actingAs($admin)->get('/');
+        $response = $this->actingAs($admin)->get('/en');
         $response->assertStatus(200);
     }
 
@@ -55,7 +55,7 @@ class HKCarTrimmingTest extends TestCase
     {
         Setting::set('site_launched', '1', 'System');
 
-        $response = $this->get('/');
+        $response = $this->get('/en');
         $response->assertStatus(200);
     }
 
@@ -66,7 +66,7 @@ class HKCarTrimmingTest extends TestCase
     {
         $this->assertDatabaseCount('leads', 0);
 
-        $response = $this->post(route('contact.store'), [
+        $response = $this->post(route('contact.store', ['locale' => 'en']), [
             'name' => 'Abdullah Alsasa',
             'phone' => '0426 141 315',
             'email' => 'abdullah@example.com',
@@ -90,7 +90,7 @@ class HKCarTrimmingTest extends TestCase
      */
     public function test_contact_form_fails_on_missing_required_fields(): void
     {
-        $response = $this->post(route('contact.store'), [
+        $response = $this->post(route('contact.store', ['locale' => 'en']), [
             'name' => '',
             'phone' => '',
             'message' => '',

@@ -15,7 +15,12 @@ class CheckSiteLaunched
     public function handle(Request $request, Closure $next): Response
     {
         // Always allow admin panel, livewire endpoints, and the coming-soon page itself to avoid loops
-        if ($request->is('admin*') || $request->is('livewire*') || $request->is('coming-soon')) {
+        if ($request->is('admin*') || 
+            $request->is('livewire*') || 
+            $request->is('coming-soon') || 
+            $request->is('*/coming-soon') || 
+            $request->routeIs('coming-soon')
+        ) {
             return $next($request);
         }
 
