@@ -79,7 +79,8 @@
             "closes": "18:00"
         },
         "sameAs": [
-            "{{ \App\Models\Setting::get('instagram_url', 'https://instagram.com/hkcartrimming') }}"
+            "{{ \App\Models\Setting::get('instagram_url', 'https://instagram.com/hkcartrimming') }}",
+            "{{ \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming') }}"
         ]
     }
     </script>
@@ -210,10 +211,13 @@
                         {{ app()->getLocale() === 'ar' ? 'تعديل مقصورات السيارات بمواد فاخرة وحرفية خبيرة. فيكتوريا، أستراليا.' : 'Transforming vehicle interiors with premium materials and expert craftsmanship. Victoria, Australia.' }}
                     </p>
                     <div class="flex space-x-4 pt-2">
-                        <a href="{{ \App\Models\Setting::get('instagram_url', 'https://instagram.com/hkcartrimming') }}" target="_blank" class="text-gray-400 hover:text-gold-500 text-xl transition-colors">
+                        <a href="{{ \App\Models\Setting::get('instagram_url', 'https://instagram.com/hkcartrimming') }}" target="_blank" class="text-gray-400 hover:text-gold-500 text-xl transition-colors" title="Instagram">
                             <i class="fa-brands fa-instagram"></i>
                         </a>
-                        <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0426141315')) }}" target="_blank" class="text-gray-400 hover:text-gold-500 text-xl transition-colors">
+                        <a href="{{ \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming') }}" target="_blank" class="text-gray-400 hover:text-gold-500 text-xl transition-colors" title="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="https://wa.me/{{ str_replace(' ', '', \App\Models\Setting::get('whatsapp_number', '0426141315')) }}" target="_blank" class="text-gray-400 hover:text-gold-500 text-xl transition-colors" title="WhatsApp">
                             <i class="fa-brands fa-whatsapp"></i>
                         </a>
                     </div>
@@ -316,6 +320,14 @@
            class="flex-1 flex flex-col items-center justify-center text-[#E1306C] active:text-[#C13584] bg-luxury-card transition">
             <i class="fa-brands fa-instagram text-xl mb-0.5"></i>
             <span class="text-[10px] uppercase font-bold tracking-wider text-gray-300">{{ __('Instagram') }}</span>
+        </a>
+
+        <!-- TikTok Button -->
+        <a href="{{ \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming') }}" 
+           target="_blank"
+           class="flex-1 flex flex-col items-center justify-center text-white active:text-gray-300 bg-luxury-card transition">
+            <i class="fa-brands fa-tiktok text-xl mb-0.5"></i>
+            <span class="text-[10px] uppercase font-bold tracking-wider text-gray-300">{{ __('TikTok') }}</span>
         </a>
     </div>
 

@@ -67,6 +67,15 @@
                             @hkcartrimming
                         </a>
                     </div>
+
+                    <div class="p-6 bg-luxury-card border border-luxury-border rounded-lg space-y-3 shadow sm:col-span-2">
+                        <i class="fa-brands fa-tiktok text-white text-2xl animate-pulse"></i>
+                        <h4 class="text-white font-serif font-semibold text-lg">{{ __('TikTok') }}</h4>
+                        <p class="text-xs text-luxury-muted">{{ app()->getLocale() === 'ar' ? 'شاهد مقاطع عملنا على تيك توك:' : 'Watch our trim videos:' }}</p>
+                        <a href="{{ \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming') }}" target="_blank" class="text-white font-bold hover:text-gold-500 transition block text-sm">
+                            @hkcartrimming
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Google Maps Embed -->

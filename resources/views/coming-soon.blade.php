@@ -96,9 +96,17 @@
                 <div>
                     <i class="fa-solid fa-location-dot text-gold-500 mr-2"></i> {{ \App\Models\Setting::get('address', 'Victoria, Australia') }}
                 </div>
-                <div>
+            </div>
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-sm text-gray-300">
+                <div class="flex items-center justify-center">
                     <i class="fa-brands fa-instagram text-gold-500 mr-2"></i> 
                     <a href="{{ \App\Models\Setting::get('instagram_url', 'https://instagram.com/hkcartrimming') }}" target="_blank" class="hover:text-gold-500 underline transition-colors">
+                        &#64;hkcartrimming
+                    </a>
+                </div>
+                <div class="flex items-center justify-center">
+                    <i class="fa-brands fa-tiktok text-gold-500 mr-2"></i> 
+                    <a href="{{ \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming') }}" target="_blank" class="hover:text-gold-500 underline transition-colors">
                         &#64;hkcartrimming
                     </a>
                 </div>
