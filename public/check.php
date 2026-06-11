@@ -20,6 +20,8 @@ echo "===================\n";
 echo "APP_URL: " . config('app.url') . "\n";
 echo "FILESYSTEM_DISK: " . config('filesystems.default') . "\n";
 echo "Media Library Disk: " . config('media-library.disk_name') . "\n";
+echo "URL Generator: " . config('media-library.url_generator') . "\n";
+
 
 echo "\nDisks config:\n";
 echo "public root: " . config('filesystems.disks.public.root') . "\n";
