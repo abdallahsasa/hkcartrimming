@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('meta_title', 'Customer Projects & Trim Case Studies | HK Car Trimming')
-@section('meta_description', 'Explore our portfolio of premium car interior trimming, steering wheel wrapping, roof lining replacement, and leather upholstery restoration across Victoria, Australia.')
+@section('meta_title', app()->getLocale() === 'ar' ? 'مشاريع العملاء ودراسات الحالة | HK Car Trimming' : 'Customer Projects & Trim Case Studies | HK Car Trimming')
+@section('meta_description', app()->getLocale() === 'ar' ? 'استكشف محفظة أعمالنا لتنجيد مقصورات السيارات الفاخرة، وتغليف المقود، واستبدال بطانة السقف، وترميم المقاعد الجلدية في فيكتوريا، أستراليا.' : 'Explore our portfolio of premium car interior trimming, steering wheel wrapping, roof lining replacement, and leather upholstery restoration across Victoria, Australia.')
 
 @section('content')
 <!-- Header Page Banner -->
 <section class="py-16 bg-luxury-card border-b border-luxury-border relative text-center">
     <div class="absolute inset-0 bg-gradient-to-r from-gold-500/5 via-transparent to-gold-500/5 pointer-events-none"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-        <span class="text-gold-500 text-xs font-bold uppercase tracking-widest">Our Portfolio</span>
-        <h1 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">Customer Projects</h1>
+        <span class="text-gold-500 text-xs font-bold uppercase tracking-widest">{{ app()->getLocale() === 'ar' ? 'معرض أعمالنا' : 'Our Portfolio' }}</span>
+        <h1 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">{{ app()->getLocale() === 'ar' ? 'مشاريع العملاء' : 'Customer Projects' }}</h1>
         <p class="text-luxury-muted text-sm sm:text-base max-w-xl mx-auto">
-            Real transformations of classic, sports, and luxury vehicles. Crafted with absolute precision.
+            {{ app()->getLocale() === 'ar' ? 'تحولات حقيقية للمركبات الكلاسيكية والرياضية والفاخرة. صُنعت بدقة متناهية.' : 'Real transformations of classic, sports, and luxury vehicles. Crafted with absolute precision.' }}
         </p>
     </div>
 </section>
@@ -23,7 +23,7 @@
         <div class="flex flex-wrap justify-center gap-3">
             <a href="{{ route('projects.index') }}" 
                class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border {{ !request('service') ? 'gold-gradient text-luxury-bg border-gold-500' : 'bg-luxury-card text-gray-300 border-luxury-border hover:border-gold-500 transition' }}">
-                All Projects
+                {{ __('All Projects') }}
             </a>
             @foreach($services as $serv)
                 <a href="{{ route('projects.index', ['service' => $serv->slug]) }}" 
@@ -52,14 +52,14 @@
                                      loading="lazy">
                             @endif
                             <span class="absolute bottom-4 left-4 bg-luxury-bg/90 backdrop-blur-sm text-gold-500 font-semibold text-xs px-3 py-1 rounded border border-luxury-border">
-                                {{ $project->service->title ?? 'Custom Upholstery' }}
+                                {{ $project->service->title ?? __('Custom Upholstery') }}
                             </span>
                         </div>
 
                         <!-- Content -->
                         <div class="p-6 space-y-3">
                             <span class="text-xs font-bold uppercase text-luxury-muted block">
-                                {{ $project->vehicle_brand }} {{ $project->vehicle_model }} ({{ $project->vehicle_year ?? 'N/A' }})
+                                {{ $project->vehicle_brand }} {{ $project->vehicle_model }} ({{ $project->vehicle_year ?? __('N/A') }})
                             </span>
                             <h3 class="text-xl font-serif font-bold text-white group-hover:text-gold-500 transition duration-300">
                                 {{ $project->title }}
@@ -73,13 +73,13 @@
                     <div class="p-6 pt-0">
                         <a href="{{ route('projects.show', $project->slug) }}" 
                            class="inline-flex items-center text-sm font-semibold text-gold-500 hover:text-white transition duration-300">
-                            View Case Study <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                            {{ __('View Case Study') }} <i class="fa-solid fa-arrow-right ml-2 text-xs {{ app()->getLocale() === 'ar' ? 'rotate-180' : '' }}"></i>
                         </a>
                     </div>
                 </div>
             @empty
                 <div class="col-span-3 text-center py-20 text-luxury-muted font-serif">
-                    No custom projects found in this category.
+                    {{ app()->getLocale() === 'ar' ? 'لم يتم العثور على مشاريع مخصصة في هذه الفئة.' : 'No custom projects found in this category.' }}
                 </div>
             @endforelse
         </div>
