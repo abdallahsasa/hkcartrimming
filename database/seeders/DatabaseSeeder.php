@@ -44,6 +44,7 @@ class DatabaseSeeder extends Seeder
             ['key' => 'address_ar', 'value' => 'فيكتوريا، أستراليا', 'group' => 'Contact'],
             ['key' => 'instagram_url', 'value' => 'https://instagram.com/hkcartrimming', 'group' => 'Socials'],
             ['key' => 'tiktok_url', 'value' => 'https://tiktok.com/@hkcartrimming', 'group' => 'Socials'],
+            ['key' => 'facebook_url', 'value' => 'https://facebook.com/hkcartrimming', 'group' => 'Socials'],
             ['key' => 'site_launched', 'value' => '0', 'group' => 'System'], // 0 = show coming soon lock
             ['key' => 'google_maps_embed_url', 'value' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1619902.7319043542!2d144.1704258327159!3d-37.27134575307374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad464700d20038b%3A0x5045675218ce6e0!2sVictoria!5e0!3m2!1sen!2sau!4v1717531200000!5m2!1sen!2sau', 'group' => 'Google Integrations'],
             ['key' => 'meta_title', 'value' => 'HK Car Trimming | Premium Car Upholstery & Custom Trimming Victoria', 'group' => 'SEO'],

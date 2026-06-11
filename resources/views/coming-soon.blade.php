@@ -105,6 +105,12 @@
                     </a>
                 </div>
                 <div class="flex items-center justify-center">
+                    <i class="fa-brands fa-facebook text-gold-500 mr-2"></i> 
+                    <a href="{{ \App\Models\Setting::get('facebook_url', 'https://facebook.com/hkcartrimming') }}" target="_blank" class="hover:text-gold-500 underline transition-colors">
+                        &#64;hkcartrimming
+                    </a>
+                </div>
+                <div class="flex items-center justify-center">
                     <i class="fa-brands fa-tiktok text-gold-500 mr-2"></i> 
                     <a href="{{ \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming') }}" target="_blank" class="hover:text-gold-500 underline transition-colors">
                         &#64;hkcartrimming

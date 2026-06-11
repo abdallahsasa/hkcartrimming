@@ -80,7 +80,8 @@
         },
         "sameAs": [
             "{{ \App\Models\Setting::get('instagram_url', 'https://instagram.com/hkcartrimming') }}",
-            "{{ \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming') }}"
+            "{{ \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming') }}",
+            "{{ \App\Models\Setting::get('facebook_url', 'https://facebook.com/hkcartrimming') }}"
         ]
     }
     </script>
@@ -213,6 +214,9 @@
                     <div class="flex space-x-4 pt-2">
                         <a href="{{ \App\Models\Setting::get('instagram_url', 'https://instagram.com/hkcartrimming') }}" target="_blank" class="text-gray-400 hover:text-gold-500 text-xl transition-colors" title="Instagram">
                             <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="{{ \App\Models\Setting::get('facebook_url', 'https://facebook.com/hkcartrimming') }}" target="_blank" class="text-gray-400 hover:text-gold-500 text-xl transition-colors" title="Facebook">
+                            <i class="fa-brands fa-facebook"></i>
                         </a>
                         <a href="{{ \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming') }}" target="_blank" class="text-gray-400 hover:text-gold-500 text-xl transition-colors" title="TikTok">
                             <i class="fa-brands fa-tiktok"></i>
