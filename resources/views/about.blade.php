@@ -36,18 +36,48 @@
 
             <!-- About Text -->
             <div class="space-y-6">
-                <span class="text-gold-500 text-xs uppercase tracking-widest font-bold">Uncompromising Quality</span>
-                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">We Trim It. You Love It.</h2>
+                <span class="text-gold-500 text-xs uppercase tracking-widest font-bold">{{ __('Uncompromising Quality') }}</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">{{ __('We Trim It. You Love It.') }}</h2>
                 <div class="space-y-4 text-sm text-gray-300 leading-relaxed">
-                    <p>
-                        Established in Victoria, **HK Car Trimming** was built on a single, core philosophy: delivering high-end, premium automotive interior solutions that exceed factory standards. Specializing in luxury passenger cars, sports cars, classics, and utility vehicles, we have earned a reputation for combining meticulous hand-stitching with cutting-edge automotive design.
-                    </p>
-                    <p>
-                        We understand that a vehicle’s interior is more than just seats and panels; it’s where you experience the drive. Whether we are replacing sagging roof linings, wrapping sports steering wheels in premium Italian Alcantara, or executing complete custom leather restorations, we bring absolute precision and attention to detail to every thread.
-                    </p>
-                    <p>
-                        Our workshop only selects premium automotive-grade leathers, genuine Alcantara, and ultraviolet-resistant threads to guarantee a durable, long-lasting restoration that preserves or increases the resale value of your vehicle.
-                    </p>
+                    @if(app()->getLocale() === 'ar')
+                        <p>
+                            في <strong>إتش كيه لتنجيد السيارات (HK Car Trimming)</strong>، نمتلك خبرة تمتد لأكثر من 10 سنوات في مجال تنجيد وتعديل مقصورات السيارات. نحن متخصصون في تقديم خدمات عالية الجودة لترميم وإصلاح وتخصيص الأجزاء الداخلية لجميع أنواع المركبات، بما في ذلك السيارات، والدراجات النارية، والقوارب، والشاحنات الصغيرة والكبيرة، والمركبات الترفيهية.
+                        </p>
+                        <p>
+                            تغطي خدماتنا كل جوانب مقصورة المركبة، بما في ذلك المقاعد، وبطانات السقف، وتنجيد الأبواب، ولوحات القيادة (التابلوه)، والسجاد، والكونسول الوسطي، والألواح الداخلية. سواء كنت بحاجة إلى إصلاح بسيط أو تحول كامل للمقصورة، فإن فريقنا الماهر يقدم عملاً احترافياً مع اهتمام فائق بالتفاصيل.
+                        </p>
+                        <p>
+                            نحن نعمل مع مجموعة واسعة من المواد الفاخرة، بما في ذلك الجلد الطبيعي، والفينيل، والقماش، والمخمل، والألكنتارا. بدءاً من إصلاح المقاعد التالفة أو المهترئة إلى استبدال حشوات الرغوة التالفة وترميم الأجزاء الداخلية للمركبة، نقدم حلولاً مخصصة تناسب احتياجات كل عميل.
+                        </p>
+                        <p>
+                            كما نتميز في التنجيد المخصص، حيث نبتكر تصاميم فريدة بناءً على رغبات عملائنا. سواء كنت ترغب في تطريز مخصص، أو ألوان فريدة، أو شعارات مطرزة، أو مواد ممتازة، أو تصميم داخلي مفصل بالكامل، يمكننا تحويل رؤيتك إلى واقع ملموس.
+                        </p>
+                        <p>
+                            هل تبحث عن ترقية لبطانة السقف؟ يمكننا استبدال وتخصيص بطانات الأسقف بمجموعة متنوعة من الألوان والمواد، بما في ذلك تشطيبات الألكنتارا الفاخرة، مما يمنح مركبتك مظهراً عصرياً وفخماً.
+                        </p>
+                        <p>
+                            في <strong>إتش كيه لتنجيد السيارات</strong>، نحن ملتزمون بالجودة، والمهارة الحرفية، ورضا العملاء. وبغض النظر عن حجم المشروع، فإننا نفخر بتقديم نتائج متينة واحترافية تعزز راحة مركبتك وأناقتها وقيمتها.
+                        </p>
+                    @else
+                        <p>
+                            At <strong>HK Car Trimming</strong>, we bring over 10 years of experience in automotive upholstery and interior trimming. We specialise in high-quality interior restoration, repairs, and customisation for all types of vehicles, including cars, motorcycles, boats, vans, trucks, and recreational vehicles.
+                        </p>
+                        <p>
+                            Our services cover every aspect of vehicle interiors, including seats, roof linings, door trims, dashboards, carpets, centre consoles, and interior panels. Whether you need a minor repair or a complete interior transformation, our skilled team delivers professional workmanship and attention to detail.
+                        </p>
+                        <p>
+                            We work with a wide range of materials, including leather, vinyl, fabric, suede, and Alcantara. From repairing worn or damaged seats to replacing foam cushions and restoring vehicle interiors, we provide tailored solutions to suit each customer’s needs.
+                        </p>
+                        <p>
+                            We also specialise in custom upholstery, creating unique designs based on our customers’ preferences. Whether you want custom stitching, personalised colours, embroidered logos, premium materials, or a completely bespoke interior, we can bring your vision to life.
+                        </p>
+                        <p>
+                            Looking to upgrade your roof lining? We can replace and customise roof linings in a variety of colours and materials, including premium Alcantara finishes, giving your vehicle a modern and luxurious appearance.
+                        </p>
+                        <p>
+                            At <strong>HK Car Trimming</strong>, we are committed to quality, craftsmanship, and customer satisfaction. No matter the size of the project, we take pride in delivering durable, professional results that enhance the comfort, style, and value of your vehicle.
+                        </p>
+                    @endif
                 </div>
             </div>
         </div>
