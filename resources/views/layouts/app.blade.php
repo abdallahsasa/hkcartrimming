@@ -279,9 +279,9 @@
             <div class="mt-12 pt-8 border-t border-luxury-border text-center text-xs text-luxury-muted flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
                 <p>
                     @if(app()->getLocale() === 'ar')
-                        &copy; {{ date('Y') }} إتش كيه لتنجيد السيارات. كل الحقوق محفوظة. صُنع بدقة متناهية.
+                        &copy; {{ date('Y') }} إتش كيه لتنجيد السيارات. كل الحقوق محفوظة. صُنع بواسطة <a href="https://threedigitsoftware.com" target="_blank" class="hover:text-gold-500 transition-colors font-semibold">Three Digit Software</a>
                     @else
-                        &copy; {{ date('Y') }} HK Car Trimming. All Rights Reserved. Crafted with Precision.
+                        &copy; {{ date('Y') }} HK Car Trimming. All Rights Reserved. Made by <a href="https://threedigitsoftware.com" target="_blank" class="hover:text-gold-500 transition-colors font-semibold">Three Digit Software</a>
                     @endif
                 </p>
                 <div class="flex space-x-4">

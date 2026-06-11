@@ -107,8 +107,15 @@
     </div>
 
     <!-- Footer -->
-    <footer class="p-6 text-center text-xs text-luxury-muted z-10">
+    <footer class="p-6 text-center text-xs text-luxury-muted z-10 space-y-2">
         <p>&copy; {{ date('Y') }} {{ app()->getLocale() === 'ar' ? 'إتش كيه لتنجيد السيارات' : 'HK Car Trimming' }}. {{ app()->getLocale() === 'ar' ? 'نحن ننجدها. وأنت تعشقها.' : \App\Models\Setting::get('tagline', 'We Trim It. You Love It.') }}</p>
+        <p class="text-[10px] opacity-75">
+            @if(app()->getLocale() === 'ar')
+                صُنع بواسطة <a href="https://threedigitsoftware.com" target="_blank" class="hover:text-gold-500 transition-colors font-semibold">Three Digit Software</a>
+            @else
+                Made by <a href="https://threedigitsoftware.com" target="_blank" class="hover:text-gold-500 transition-colors font-semibold">Three Digit Software</a>
+            @endif
+        </p>
     </footer>
 
 </body>
