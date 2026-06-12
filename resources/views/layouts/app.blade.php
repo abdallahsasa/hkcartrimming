@@ -65,19 +65,28 @@
             "latitude": -37.8136,
             "longitude": 144.9631
         },
-        "openingHoursSpecification": {
-            "@@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday"
-            ],
-            "opens": "08:00",
-            "closes": "18:00"
-        },
+        "openingHoursSpecification": [
+            {
+                "@@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday"
+                ],
+                "opens": "09:00",
+                "closes": "17:00"
+            },
+            {
+                "@@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                    "Saturday"
+                ],
+                "opens": "09:00",
+                "closes": "16:00"
+            }
+        ],
         "sameAs": [
             "{{ \App\Models\Setting::get('instagram_url', 'https://instagram.com/hkcartrimming') }}",
             "{{ \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming') }}",
@@ -269,13 +278,13 @@
                     <h4 class="text-white font-serif font-semibold tracking-wide mb-4 text-lg">{{ __('Business Hours') }}</h4>
                     <ul class="space-y-2 text-sm text-luxury-muted">
                         @if(app()->getLocale() === 'ar')
-                            <li class="flex justify-between"><span>الاثنين - الجمعة:</span><span>8:00 صباحًا - 6:00 مساءً</span></li>
-                            <li class="flex justify-between"><span>السبت:</span><span>9:00 صباحًا - 3:00 مساءً</span></li>
+                            <li class="flex justify-between"><span>الاثنين - الجمعة:</span><span>9:00 صباحًا - 5:00 مساءً</span></li>
+                            <li class="flex justify-between"><span>السبت:</span><span>9:00 صباحًا - 4:00 مساءً</span></li>
                             <li class="flex justify-between"><span>الأحد:</span><span>مغلق</span></li>
                         @else
                             {!! \App\Models\Setting::get('business_hours_html', '
-                            <li class="flex justify-between"><span>Mon - Fri:</span><span>8:00 AM - 6:00 PM</span></li>
-                            <li class="flex justify-between"><span>Saturday:</span><span>9:00 AM - 3:00 PM</span></li>
+                            <li class="flex justify-between"><span>Mon - Fri:</span><span>9:00 AM - 5:00 PM</span></li>
+                            <li class="flex justify-between"><span>Saturday:</span><span>9:00 AM - 4:00 PM</span></li>
                             <li class="flex justify-between"><span>Sunday:</span><span>Closed</span></li>
                             ') !!}
                         @endif
