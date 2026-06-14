@@ -2,6 +2,7 @@
 
 @section('meta_title', ($post->meta_title ?: $post->title . ' | HK Car Trimming Blog'))
 @section('meta_description', ($post->meta_description ?: $post->excerpt))
+@section('og_image', $post->hasMedia('post_featured') ? $post->getFirstMediaUrl('post_featured') : asset('images/og-share.jpg'))
 
 @section('schema_markup')
 <!-- Breadcrumb Schema Markup for Google SEO -->

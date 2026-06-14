@@ -2,6 +2,7 @@
 
 @section('meta_title', ($project->meta_title ?: $project->title . ' | HK Car Trimming'))
 @section('meta_description', ($project->meta_description ?: $project->result_summary))
+@section('og_image', $project->hasMedia('project_after') ? $project->getFirstMediaUrl('project_after') : asset('images/og-share.jpg'))
 
 @section('schema_markup')
 <!-- Breadcrumb Schema Markup for Google SEO -->

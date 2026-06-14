@@ -2,6 +2,7 @@
 
 @section('meta_title', ($service->meta_title ?: $service->title . ' | HK Car Trimming'))
 @section('meta_description', ($service->meta_description ?: $service->short_description))
+@section('og_image', $service->hasMedia('service_featured') ? $service->getFirstMediaUrl('service_featured') : asset('images/og-share.jpg'))
 
 @section('schema_markup')
 <!-- FAQ Schema Markup for Rich Snippets -->
