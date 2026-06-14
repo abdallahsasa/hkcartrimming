@@ -16,6 +16,7 @@
     <meta property="og:title" content="@yield('meta_title', \App\Models\Setting::get('meta_title', 'HK Car Trimming | Premium Car Upholstery'))">
     <meta property="og:description" content="@yield('meta_description', \App\Models\Setting::get('meta_description', 'Transforming vehicle interiors with premium materials and expert craftsmanship.'))">
     <meta property="og:image" content="@yield('og_image', asset('images/og-share.jpg'))">
+    <meta property="og:image:secure_url" content="@yield('og_image', asset('images/og-share.jpg'))">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
