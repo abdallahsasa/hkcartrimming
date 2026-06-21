@@ -46,7 +46,8 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 
     <!-- Scripts and CSS via Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -127,12 +128,14 @@
             <div class="flex items-center justify-between h-20">
                 <!-- Logo / Title -->
                 <div class="flex-shrink-0">
-                    <a href="{{ route('home') }}" class="flex items-center space-x-2">
-                        <span
-                            class="text-2xl font-serif font-bold tracking-wider gold-text-gradient gold-glow">HK</span>
-                        <span class="text-xs font-semibold tracking-widest text-gray-300 uppercase">
-                            {{ app()->getLocale() === 'ar' ? 'لتنجيد السيارات' : 'CAR TRIMMING' }}
-                        </span>
+                    <a href="{{ route('home') }}" class="flex items-center space-x-3">
+                        <img src="{{ asset('images/logo.png') }}" alt="{{ \App\Models\Setting::get('business_name', 'HK Car Trimming') }}" class="h-12 w-auto object-contain gold-glow">
+                        <div class="flex flex-col">
+                            <span class="text-xl font-serif font-bold tracking-wider gold-text-gradient gold-glow">HK</span>
+                            <span class="text-[9px] font-semibold tracking-widest text-gray-300 uppercase -mt-1">
+                                {{ app()->getLocale() === 'ar' ? 'لتنجيد السيارات' : 'CAR TRIMMING' }}
+                            </span>
+                        </div>
                     </a>
                 </div>
 
@@ -239,11 +242,14 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <!-- Branding column -->
                 <div class="space-y-4 col-span-1 md:col-span-1">
-                    <a href="{{ route('home') }}" class="flex items-center space-x-2">
-                        <span class="text-2xl font-serif font-bold tracking-wider gold-text-gradient">HK</span>
-                        <span class="text-sm font-semibold tracking-widest text-gray-300 uppercase">
-                            {{ app()->getLocale() === 'ar' ? 'لتنجيد السيارات' : 'CAR TRIMMING' }}
-                        </span>
+                    <a href="{{ route('home') }}" class="flex items-center space-x-3">
+                        <img src="{{ asset('images/logo.png') }}" alt="{{ \App\Models\Setting::get('business_name', 'HK Car Trimming') }}" class="h-12 w-auto object-contain">
+                        <div class="flex flex-col">
+                            <span class="text-xl font-serif font-bold tracking-wider gold-text-gradient">HK</span>
+                            <span class="text-[9px] font-semibold tracking-widest text-gray-300 uppercase -mt-1">
+                                {{ app()->getLocale() === 'ar' ? 'لتنجيد السيارات' : 'CAR TRIMMING' }}
+                            </span>
+                        </div>
                     </a>
                     <p class="text-sm text-luxury-muted">
                         {{ app()->getLocale() === 'ar' ? 'نحن ننجدها. وأنت تعشقها.' : \App\Models\Setting::get('tagline', 'We Trim It. You Love It.') }}
