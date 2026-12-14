@@ -91,7 +91,7 @@
 
         <!-- Body Content -->
         <article class="prose prose-invert max-w-none prose-gold leading-relaxed text-gray-300 text-sm sm:text-base border-b border-luxury-border/60 pb-12">
-            {!! $post->content !!}
+            {!! \App\Support\HtmlSanitizer::sanitize($post->content) !!}
         </article>
 
         <!-- Share Article -->

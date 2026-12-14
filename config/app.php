@@ -41,6 +41,8 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
+    'launched' => (bool) env('APP_LAUNCHED', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application URL

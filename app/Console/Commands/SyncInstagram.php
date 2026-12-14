@@ -28,9 +28,9 @@ class SyncInstagram extends Command
     {
         $this->info('Starting Instagram feed sync...');
 
-        // Retrieve credentials from Setting DB or falls back to .env
-        $accessToken = Setting::get('instagram_access_token') ?: env('INSTAGRAM_ACCESS_TOKEN');
-        $userId = Setting::get('instagram_user_id') ?: env('INSTAGRAM_USER_ID');
+        // Retrieve credentials from Setting DB or falls back to config
+        $accessToken = Setting::get('instagram_access_token') ?: config('services.instagram.access_token');
+        $userId = Setting::get('instagram_user_id') ?: config('services.instagram.user_id');
 
         if (empty($accessToken) || empty($userId)) {
             $this->warn('Instagram API credentials not fully configured. Seeding high-quality placeholder posts...');

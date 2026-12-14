@@ -81,20 +81,32 @@ class LeadsTable
                                 "Expires" => "0"
                             ];
 
-                            $callback = function () use ($records) {
+                            $sanitizeCsvCell = static function (?string $value): string {
+                                if ($value === null || $value === '') {
+                                    return '';
+                                }
+                                // Neutralize spreadsheet formula injection
+                                if (preg_match('/^[=+\-@\t\r]/', $value)) {
+                                    return "'" . $value;
+                                }
+
+                                return $value;
+                            };
+
+                            $callback = function () use ($records, $sanitizeCsvCell) {
                                 $file = fopen('php://output', 'w');
                                 fputcsv($file, ['ID', 'Name', 'Phone', 'Email', 'Message', 'Source', 'Page URL', 'Status', 'Submitted At']);
 
                                 foreach ($records as $record) {
                                     fputcsv($file, [
                                         $record->id,
-                                        $record->name,
-                                        $record->phone,
-                                        $record->email,
-                                        $record->message,
-                                        $record->source,
-                                        $record->page_url,
-                                        $record->status,
+                                        $sanitizeCsvCell($record->name),
+                                        $sanitizeCsvCell($record->phone),
+                                        $sanitizeCsvCell($record->email),
+                                        $sanitizeCsvCell($record->message),
+                                        $sanitizeCsvCell($record->source),
+                                        $sanitizeCsvCell($record->page_url),
+                                        $sanitizeCsvCell($record->status),
                                         $record->created_at->format('Y-m-d H:i:s'),
                                     ]);
                                 }

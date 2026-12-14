@@ -207,7 +207,7 @@
                         <i class="fa-solid fa-circle-check text-green-500 mr-2.5"></i>{{ __('Work Completed') }}
                     </h3>
                     <div class="prose prose-invert prose-gold leading-relaxed text-gray-300 text-sm">
-                        {!! $project->work_completed !!}
+                        {!! \App\Support\HtmlSanitizer::sanitize($project->work_completed) !!}
                     </div>
                 </div>
 

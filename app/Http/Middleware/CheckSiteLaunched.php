@@ -24,8 +24,8 @@ class CheckSiteLaunched
             return $next($request);
         }
 
-        // Check if the site is launched via .env or settings database table
-        $isLaunchedEnv = env('APP_LAUNCHED', false);
+        // Check if the site is launched via config or settings database table
+        $isLaunchedEnv = (bool) config('app.launched', false);
         $isLaunchedDb = Setting::get('site_launched') === '1';
 
         // Check if user is logged in (allows administrators to preview the site before launching)

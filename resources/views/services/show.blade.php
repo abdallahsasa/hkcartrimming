@@ -82,7 +82,7 @@
 <section class="py-20 bg-luxury-bg">
     <div class="max-w-4xl mx-auto px-4">
         <div class="prose prose-invert max-w-none prose-gold leading-relaxed text-gray-300">
-            {!! $service->description !!}
+            {!! \App\Support\HtmlSanitizer::sanitize($service->description) !!}
         </div>
     </div>
 </section>

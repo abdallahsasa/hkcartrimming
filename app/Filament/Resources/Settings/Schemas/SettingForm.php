@@ -32,7 +32,7 @@ class SettingForm
                             ->label('Setting Value')
                             ->rows(5)
                             ->columnSpanFull()
-                            ->helperText('The value of this configuration key (can be text, HTML embeds, or script tags).'),
+                            ->helperText('The value of this configuration key. For google_analytics_code, enter a Measurement ID such as G-XXXXXXXXXX.'),
                     ]),
             ]);
     }

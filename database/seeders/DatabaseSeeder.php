@@ -20,16 +20,27 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Seed Admin User
-        $this->command->info('Seeding admin user...');
-        User::updateOrCreate(
-            ['email' => 'admin@hkcartrimming.com.au'],
-            [
+        // 1. Seed Admin User (never overwrite an existing password, and require strong password from env)
+        $adminEmail = env('ADMIN_EMAIL', 'admin@hkcartrimming.com.au');
+        $adminPassword = env('ADMIN_PASSWORD');
+
+        if (! User::where('email', $adminEmail)->exists()) {
+            if (empty($adminPassword)) {
+                if (app()->isProduction()) {
+                    throw new \RuntimeException('ADMIN_PASSWORD must be set in .env before seeding in production.');
+                }
+                $adminPassword = Str::password(20);
+                $this->command->warn("ADMIN_PASSWORD not set. Generated temporary local admin password for {$adminEmail}: {$adminPassword}");
+            }
+
+            $this->command->info('Seeding admin user...');
+            User::create([
                 'name' => 'HK Admin',
-                'password' => Hash::make('password'),
+                'email' => $adminEmail,
+                'password' => Hash::make($adminPassword),
                 'email_verified_at' => now(),
-            ]
-        );
+            ]);
+        }
 
         // 2. Seed Default Settings
         $this->command->info('Seeding system settings...');

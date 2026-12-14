@@ -52,62 +52,66 @@
     <!-- Scripts and CSS via Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Dynamic analytics tracker insertion -->
-    {!! \App\Models\Setting::get('google_analytics_code', '') !!}
+    <!-- Dynamic Google Analytics tracker (validated Measurement ID only, no raw script injection) -->
+    @php
+        $gaMeasurementId = \App\Support\HtmlSanitizer::extractGoogleAnalyticsId(\App\Models\Setting::get('google_analytics_code', ''));
+    @endphp
+    @if($gaMeasurementId)
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($gaMeasurementId) }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', @json($gaMeasurementId));
+        </script>
+    @endif
 
     <!-- LocalBusiness JSON-LD Structured Data for Local SEO -->
-    <script type="application/ld+json">
-    {
-        "@@context": "https://schema.org",
-        "@@type": "AutoBodyShop",
-        "name": "{{ \App\Models\Setting::get('business_name', 'HK Car Trimming') }}",
-        "image": "{{ asset('images/logo.png') }}",
-        "@@id": "{{ url('/') }}",
-        "url": "{{ url('/') }}",
-        "telephone": "{{ \App\Models\Setting::get('phone', '0426 141 315') }}",
-        "priceRange": "$$",
-        "address": {
-            "@@type": "PostalAddress",
-            "streetAddress": "{{ \App\Models\Setting::get('address_street', 'Victoria') }}",
-            "addressLocality": "Victoria",
-            "addressRegion": "VIC",
-            "postalCode": "3000",
-            "addressCountry": "AU"
-        },
-        "geo": {
-            "@@type": "GeoCoordinates",
-            "latitude": -37.8136,
-            "longitude": 144.9631
-        },
-        "openingHoursSpecification": [
-            {
-                "@@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday"
+    @php
+        $localBusinessSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'AutoBodyShop',
+            'name' => \App\Models\Setting::get('business_name', 'HK Car Trimming'),
+            'image' => asset('images/logo.png'),
+            '@id' => url('/'),
+            'url' => url('/'),
+            'telephone' => \App\Models\Setting::get('phone', '0426 141 315'),
+            'priceRange' => '$$',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => \App\Models\Setting::get('address_street', 'Victoria'),
+                'addressLocality' => 'Victoria',
+                'addressRegion' => 'VIC',
+                'postalCode' => '3000',
+                'addressCountry' => 'AU',
+            ],
+            'geo' => [
+                '@type' => 'GeoCoordinates',
+                'latitude' => -37.8136,
+                'longitude' => 144.9631,
+            ],
+            'openingHoursSpecification' => [
+                [
+                    '@type' => 'OpeningHoursSpecification',
+                    'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                    'opens' => '09:00',
+                    'closes' => '17:00',
                 ],
-                "opens": "09:00",
-                "closes": "17:00"
-            },
-            {
-                "@@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                    "Saturday"
+                [
+                    '@type' => 'OpeningHoursSpecification',
+                    'dayOfWeek' => ['Saturday'],
+                    'opens' => '09:00',
+                    'closes' => '16:00',
                 ],
-                "opens": "09:00",
-                "closes": "16:00"
-            }
-        ],
-        "sameAs": [
-            "{{ \App\Models\Setting::get('instagram_url', 'https://instagram.com/hkcartrimming') }}",
-            "{{ \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming') }}",
-            "{{ \App\Models\Setting::get('facebook_url', 'https://facebook.com/hkcartrimming') }}"
-        ]
-    }
-    </script>
+            ],
+            'sameAs' => [
+                \App\Models\Setting::get('instagram_url', 'https://instagram.com/hkcartrimming'),
+                \App\Models\Setting::get('tiktok_url', 'https://tiktok.com/@hkcartrimming'),
+                \App\Models\Setting::get('facebook_url', 'https://facebook.com/hkcartrimming'),
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($localBusinessSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
 
     @yield('schema_markup')
 
@@ -340,11 +344,11 @@
                             <li class="flex justify-between"><span>السبت:</span><span>9:00 صباحًا - 4:00 مساءً</span></li>
                             <li class="flex justify-between"><span>الأحد:</span><span>مغلق</span></li>
                         @else
-                            {!! \App\Models\Setting::get('business_hours_html', '
+                            {!! \App\Support\HtmlSanitizer::sanitize(\App\Models\Setting::get('business_hours_html', '
                                 <li class="flex justify-between"><span>Mon - Fri:</span><span>9:00 AM - 5:00 PM</span></li>
                                 <li class="flex justify-between"><span>Saturday:</span><span>9:00 AM - 4:00 PM</span></li>
                                 <li class="flex justify-between"><span>Sunday:</span><span>Closed</span></li>
-                                ') !!}
+                                ')) !!}
                         @endif
                     </ul>
                 </div>
@@ -356,11 +360,11 @@
                 <p>
                     @if(app()->getLocale() === 'ar')
                         &copy; {{ date('Y') }} إتش كيه لتنجيد السيارات. كل الحقوق محفوظة. صُنع بواسطة <a
-                            href="https://threedigitsoftware.com" target="_blank"
+                            href="https://threedigitsoftware.com" target="_blank" rel="noopener noreferrer"
                             class="hover:text-gold-500 transition-colors font-semibold">Three Digit Software</a>
                     @else
                         &copy; {{ date('Y') }} HK Car Trimming. All Rights Reserved. Made by <a
-                            href="https://threedigitsoftware.com" target="_blank"
+                            href="https://threedigitsoftware.com" target="_blank" rel="noopener noreferrer"
                             class="hover:text-gold-500 transition-colors font-semibold">Three Digit Software</a>
                     @endif
                 </p>
